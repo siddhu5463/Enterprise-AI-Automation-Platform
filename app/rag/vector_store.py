@@ -15,7 +15,10 @@ def get_store():
 
 def add_documents(chunks):
     store = get_store()
-    store = store.add_documents(chunks) or store if store else FAISS.from_documents(chunks, _embeddings)
+    if store:
+        store.add_documents(chunks)
+    else:
+        store = FAISS.from_documents(chunks, _embeddings)
     store.save_local(VECTOR_DIR)
     return len(chunks)
 
